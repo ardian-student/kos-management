@@ -130,13 +130,13 @@ Setiap fase dianggap selesai hanya setelah gate ini lulus. Hasilnya ditulis ke `
 
 ## Fase 4: Katalog publik (P0, mobile-first)
 
-- [ ] **4.1 Katalog `/`.** Grid kartu kamar: foto 4:3 dengan `width`/`height`, nama, harga per bulan, status, fasilitas utama, tombol `Pesan via WhatsApp`. Satu kolom di 375px, dua kolom di 768px, tiga kolom di desktop. Kamar dengan `tampil_publik = false` tidak muncul.
+- [x] **4.1 Katalog `/`.** Grid kartu kamar: foto 4:3 dengan `width`/`height`, nama, harga per bulan, status, fasilitas utama, tombol `Pesan via WhatsApp`. Satu kolom di 375px, dua kolom di 768px, tiga kolom di desktop. Kamar dengan `tampil_publik = false` tidak muncul.
   - Terima jika: tanpa horizontal scroll di 375px dan 768px, gambar tidak bergeser saat dimuat, kontras teks lulus 4.5:1.
   - Terima jika: foto di kartu memakai `loading="lazy"`, foto utama halaman detail memakai `fetchpriority="high"` dan tidak lazy, dan ruang gambar sudah disiapkan sebelum foto selesai dimuat. (R-40)
-- [ ] **4.2 Detail `/kamar/{id}`.** Harga, fasilitas, aturan kos dan lokasi dari data `Kos` yang diisi di Fase 3, tombol WhatsApp. Galeri lengkap dan peta masuk PUB-05/PUB-06 di Fase 8.
-- [ ] **4.3 Tombol WhatsApp.** `https://wa.me/<nomor>?text=<pesan>` dengan pesan `Halo, saya tertarik dengan Kamar <nama>. Apakah masih tersedia?`, di-encode dengan benar. Kamar `terisi` atau `perawatan`: tombol nonaktif dan diberi label status. Tombol adalah `<a href>` nyata, bukan `div`.
-- [ ] **4.4 Uji privasi.** Test feature memastikan HTML publik tidak memuat nama penghuni, nomor WhatsApp penghuni, atau data pembayaran. (PRD §9 privasi)
-- [ ] **4.5 State kosong dan error.** Katalog kosong menampilkan alasan dan aksi berikutnya. Error data menampilkan `Coba lagi`.
+- [x] **4.2 Detail `/kamar/{id}`.** Harga, fasilitas, aturan kos dan lokasi dari data `Kos` yang diisi di Fase 3, tombol WhatsApp. Galeri lengkap dan peta masuk PUB-05/PUB-06 di Fase 8.
+- [x] **4.3 Tombol WhatsApp.** `https://wa.me/<nomor>?text=<pesan>` dengan pesan `Halo, saya tertarik dengan Kamar <nama>. Apakah masih tersedia?`, di-encode dengan benar. Kamar `terisi` atau `perawatan`: tombol nonaktif dan diberi label status. Tombol adalah `<a href>` nyata, bukan `div`.
+- [x] **4.4 Uji privasi.** Test feature memastikan HTML publik tidak memuat nama penghuni, nomor WhatsApp penghuni, atau data pembayaran. (PRD §9 privasi)
+- [x] **4.5 State kosong dan error.** Katalog kosong menampilkan alasan dan aksi berikutnya. Error data menampilkan `Coba lagi`.
 
 **Verifikasi fase:** katalog dan detail diperiksa di 375px dan 768px, tanpa horizontal scroll. Teks di atas foto diverifikasi terhadap titik tergelap, bukan hanya rata-rata. Jalankan Gerbang antislop per fase dan simpan laporan di `.agents/delivery-gate-fase-4.md`.
 
